@@ -97,8 +97,10 @@
     if (!REQUIRE_CONSENT) { loadGA(); return; }
     var v = get();
     if (v === 'granted' || v === 'denied') apply(v); else showBanner();
-    var s = document.getElementById('hs-cookie-settings');
-    if (s) s.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
+    ['hs-cookie-settings', 'hs-cookie-settings-en'].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) s.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
