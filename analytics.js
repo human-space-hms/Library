@@ -96,6 +96,8 @@
   function init() {
     if (!REQUIRE_CONSENT) { loadGA(); return; }
     var v = get();
+    /* 測驗頁（window.HS_NO_BANNER = true）：不跳橫幅；在 Library 拒絕過就不追蹤，其餘直接統計 */
+    if (window.HS_NO_BANNER) { if (v === 'denied') stopGA(); else loadGA(); return; }
     if (v === 'granted' || v === 'denied') apply(v); else showBanner();
     ['hs-cookie-settings', 'hs-cookie-settings-en'].forEach(function (id) {
       var s = document.getElementById(id);
