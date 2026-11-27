@@ -296,16 +296,6 @@ footer::after{
 .hero-media img.house{ animation:heroIn 2.4s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes heroIn{ from{opacity:0; transform:scale(1.06);} to{opacity:1; transform:scale(1);} }
 
-/* 窗戶一格一格亮起（位置對準 hero-house.jpg 的窗戶） */
-.lights{ position:absolute; inset:0; pointer-events:none; }
-.lights i{
-  position:absolute; border-radius:40%; mix-blend-mode:screen;
-  background:radial-gradient(closest-side, rgba(255,214,140,.85), rgba(255,190,110,.35) 55%, transparent 100%);
-  opacity:0; animation:winOn 1.4s ease-out forwards, flicker 4.5s ease-in-out infinite alternate;
-}
-.lights i.bulb{ border-radius:50%; background:radial-gradient(closest-side, rgba(255,240,200,1), rgba(255,210,130,.5) 45%, transparent 100%); }
-@keyframes winOn{ to{ opacity:.75; } }
-@keyframes flicker{ 0%{ filter:brightness(1); } 100%{ filter:brightness(.8); } }
 /* 光點：像閱讀燈下飄著的微塵 */
 .motes{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
 .motes i{
@@ -383,7 +373,6 @@ section.has-peek{ margin-top:66px; }
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important; }
   .js .reveal, .js .shelf-block:not(.in) .shelf-card{ opacity:1; transform:none; }
-  .lights i{ opacity:.6; }
   .peek img{ transform:translateY(6px); }
 }
 
@@ -447,7 +436,6 @@ section.has-peek{ margin-top:66px; }
   <div class="hero">
     <div class="hero-media">
       <img class="house" src="hero-house.jpg" alt="Human Space illustrated house">
-      <div class="lights" aria-hidden="true"></div>
       <div class="motes" aria-hidden="true"></div>
     </div>
     <button class="lang-toggle" id="langToggle" type="button">EN</button>
@@ -761,34 +749,6 @@ section.has-peek{ margin-top:66px; }
     }
   }
 
-
-  /* 窗戶燈光：用原圖座標，換算成畫面上的位置 */
-  var LIGHTS = [ // x, y, w, h（hero-house.jpg 1078×1026 的像素）, 類型
-    [547,228,90,110,'win'], [543,398,46,46,'bulb'], [433,470,90,150,'win'], [648,470,90,150,'win'],
-    [488,690,100,160,'win'], [904,537,90,110,'win'], [658,700,70,190,'win'], [245,488,44,44,'bulb']
-  ];
-  var hero = document.querySelector('.hero-media'), img = hero && hero.querySelector('img.house'),
-      box = hero && hero.querySelector('.lights');
-  if (img && box) {
-    LIGHTS.forEach(function (L, k) {
-      var e = document.createElement('i'); if (L[4] === 'bulb') e.className = 'bulb';
-      e.style.animationDelay = (reduce ? 0 : 1.3 + k * 0.35) + 's, ' + (3 + k * 0.4) + 's';
-      box.appendChild(e);
-    });
-    var place = function () {
-      var nw = img.naturalWidth || 1078, nh = img.naturalHeight || 1026,
-          W = hero.clientWidth, H = hero.clientHeight, sc = Math.max(W / nw, H / nh),
-          pos = getComputedStyle(img).objectPosition.split(' '),
-          px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || '50%') / 100,
-          ox = (W - nw * sc) * px, oy = (H - nh * sc) * py;
-      box.querySelectorAll('i').forEach(function (e, k) {
-        var L = LIGHTS[k], w = L[2] * sc * 1.6, h = L[3] * sc * 1.4;
-        e.style.cssText += ';left:' + (ox + L[0] * sc - w / 2) + 'px;top:' + (oy + L[1] * sc - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px';
-      });
-    };
-    if (img.complete) place(); else img.addEventListener('load', place);
-    window.addEventListener('resize', place);
-  }
 
   document.querySelectorAll('.shelf-scroll').forEach(function (sc) {
     var cards = sc.querySelectorAll('.shelf-card');
