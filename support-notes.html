@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>贊助說明｜Human Space</title>
+<meta name="description" content="Human Space 贊助說明：回饋內容、實體卡片寄送、退款與取消、心理內容聲明。">
+<meta property="og:title" content="贊助說明｜Human Space">
+<meta property="og:description" content="支持 Human Space 前，請先了解回饋內容與注意事項。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F0E8;
+    --paper:#FFFDF9;
+    --sand:#E7D9C9;
+    --ink:#494221;
+    --ink-soft:#6E6648;
+    --blue:#3B78A0;
+    --sky:#9EB9D0;
+    --green:#A7BF7C;
+    --rose:#DD8F88;
+    --sun:#F8BC52;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;
+    font-size:16px;
+    line-height:1.8;
+  }
+  a{color:var(--blue)}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+  .back{font-size:14px;text-decoration:none;color:var(--ink-soft)}
+  .back:hover{color:var(--ink)}
+  .lang{display:flex;border:1px solid var(--sand);border-radius:999px;overflow:hidden;background:var(--paper)}
+  .lang button{
+    border:0;background:transparent;color:var(--ink-soft);
+    font:inherit;font-size:13px;padding:6px 14px;cursor:pointer;
+  }
+  .lang button.on{background:var(--ink);color:var(--paper)}
+
+  /* header */
+  header{text-align:center;margin-bottom:36px}
+  .kicker{
+    font-family:"Playfair Display",serif;font-style:italic;
+    font-size:18px;color:var(--blue);margin-bottom:6px;
+  }
+  h1{
+    font-family:"Noto Serif TC",serif;font-weight:600;
+    font-size:30px;line-height:1.4;letter-spacing:.02em;
+  }
+  html[lang="en"] h1{font-family:"Playfair Display",serif;font-weight:500}
+  .lead{margin-top:12px;color:var(--ink-soft);font-size:15px}
+
+  /* summary card */
+  .summary{
+    background:var(--paper);border:1px solid var(--sand);border-radius:16px;
+    padding:20px 22px;margin-bottom:28px;
+  }
+  .summary h2{font-size:16px;margin-bottom:10px;font-family:"Noto Serif TC",serif}
+  html[lang="en"] .summary h2{font-family:"Playfair Display",serif}
+  .summary ul{list-style:none}
+  .summary li{padding-left:22px;position:relative;margin:6px 0;font-size:15px}
+  .summary li::before{
+    content:"";position:absolute;left:4px;top:.75em;width:7px;height:7px;border-radius:50%;
+    background:var(--rose);
+  }
+
+  /* sections */
+  section{
+    background:var(--paper);border-radius:16px;padding:22px;margin-bottom:16px;
+    border:1px solid var(--sand);
+  }
+  section h2{
+    font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;
+    display:flex;align-items:baseline;gap:10px;margin-bottom:10px;
+  }
+  html[lang="en"] section h2{font-family:"Playfair Display",serif;font-weight:500}
+  .num{
+    font-family:"Playfair Display",serif;font-style:italic;color:var(--blue);
+    font-size:20px;min-width:22px;
+  }
+  section ul{padding-left:20px}
+  section li{margin:6px 0;font-size:15px}
+  .tier{font-weight:500;color:var(--ink)}
+  .note{
+    margin-top:12px;padding:12px 14px;border-radius:12px;
+    background:#FBEFEC;font-size:14px;
+  }
+  .note.blue{background:#EEF3F8}
+
+  /* crisis */
+  .care{border-left:4px solid var(--rose)}
+
+  /* CTA */
+  .cta{text-align:center;margin:36px 0 12px}
+  .cta p{font-size:15px;color:var(--ink-soft);margin-bottom:14px}
+  .btns{display:flex;flex-direction:column;gap:12px;max-width:380px;margin:0 auto}
+  .btn{
+    display:block;text-decoration:none;border-radius:999px;padding:14px 20px;
+    font-weight:500;font-size:15px;line-height:1.4;
+  }
+  .btn small{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:2px}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.secondary{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
+
+  footer{text-align:center;margin-top:40px;font-size:13px;color:var(--ink-soft)}
+  footer .brand{font-family:"Playfair Display",serif;font-style:italic;font-size:16px;color:var(--ink)}
+
+  /* language switching */
+  [data-lang="en"]{display:none}
+  html[lang="en"] [data-lang="zh"]{display:none}
+  html[lang="en"] [data-lang="en"]{display:revert}
+  html[lang="en"] li[data-lang="en"]{display:list-item}
+
+  @media (min-width:768px){
+    .wrap{padding:40px 32px 80px}
+    h1{font-size:36px}
+    section{padding:26px 28px}
+    .btns{flex-direction:row;max-width:none;justify-content:center}
+    .btn{min-width:240px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="back" href="index.html">
+      <span data-lang="zh">← 回到 Library</span>
+      <span data-lang="en">← Back to Library</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-zh" class="on" onclick="setLang('zh')">中文</button>
+      <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker">Support Human Space</div>
+    <h1>
+      <span data-lang="zh">贊助說明</span>
+      <span data-lang="en">Supporter Notes</span>
+    </h1>
+    <p class="lead">
+      <span data-lang="zh">謝謝你願意成為這個空間的一塊拼圖。贊助前，請花一分鐘了解以下內容。</span>
+      <span data-lang="en">Thank you for wanting to be a piece of this space. Please take a minute to read the notes below before you support.</span>
+    </p>
+  </header>
+
+  <div class="summary">
+    <h2>
+      <span data-lang="zh">重點整理</span>
+      <span data-lang="en">At a glance</span>
+    </h2>
+    <ul>
+      <li data-lang="zh">贊助是對 Human Space 創作的支持，回饋是我們的感謝心意。</li>
+      <li data-lang="en">Your support funds our work. Rewards are our way of saying thank you.</li>
+      <li data-lang="zh">付款完成後，你會立即收到「探索自己」測驗連結。測驗屬於線上數位內容，<strong>不適用 7 天鑑賞期，恕不退款</strong>。</li>
+      <li data-lang="en">You'll receive the quiz link right after payment. As it is digital content, <strong>contributions are non-refundable</strong>.</li>
+      <li data-lang="zh">每月定額贊助可以隨時取消。</li>
+      <li data-lang="en">Monthly support can be cancelled anytime.</li>
+      <li data-lang="zh">實體卡片寄送全球，寄送前會以 Email 確認地址。</li>
+      <li data-lang="en">Physical cards ship worldwide. We'll email you to confirm your address first.</li>
+      <li data-lang="zh">我們的內容僅供自我探索，不能取代心理諮商或醫療。</li>
+      <li data-lang="en">Our content is for self-exploration, not a substitute for therapy or medical care.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>
+      <span data-lang="zh">回饋內容</span>
+      <span data-lang="en">What you receive</span>
+    </h2>
+    <ul>
+      <li data-lang="zh"><span class="tier">單筆贊助：</span>「探索自己」測驗。</li>
+      <li data-lang="en"><span class="tier">One-time:</span> the <em>Explore Yourself</em> quiz.</li>
+      <li data-lang="zh"><span class="tier">每月定額贊助：</span>「探索自己」測驗、所有新產品的贊助者優惠價、新內容搶先看、不定期寄出的實體心理卡片。</li>
+      <li data-lang="en"><span class="tier">Monthly:</span> the <em>Explore Yourself</em> quiz, supporter pricing on all new products, early access to new content, and surprise physical psychology cards.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>
+      <span data-lang="zh">實體卡片</span>
+      <span data-lang="en">Physical cards</span>
+    </h2>
+    <ul>
+      <li data-lang="zh">寄送時間與款式不固定，依製作進度安排。</li>
+      <li data-lang="en">Timing and designs vary depending on our production schedule.</li>
+      <li data-lang="zh">寄送全球，運費由我們負擔；寄送前會以 Email 向你確認地址。</li>
+      <li data-lang="en">We ship worldwide at no extra cost, and will email you to confirm your address before shipping.</li>
+      <li data-lang="zh">寄送時須為有效的每月定額贊助者。</li>
+      <li data-lang="en">You must be an active monthly supporter at the time of shipping.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>
+      <span data-lang="zh">贊助者優惠價</span>
+      <span data-lang="en">Supporter pricing</span>
+    </h2>
+    <ul>
+      <li data-lang="zh">優惠內容依各產品上市時的公告為準，所有每月定額贊助者皆可享有。</li>
+      <li data-lang="en">Details are announced with each product launch. Every monthly supporter is eligible.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>
+      <span data-lang="zh">收到回饋、退款與取消</span>
+      <span data-lang="en">Receiving your gift, refunds &amp; cancellation</span>
+    </h2>
+    <ul>
+      <li data-lang="zh">付款完成後，「探索自己」測驗連結會立即顯示在付款完成頁面，並寄送到你付款時填寫的信箱。</li>
+      <li data-lang="zh">「探索自己」測驗屬於非以有形媒介提供的數位內容，付款後即提供，依法不適用 7 天鑑賞期，贊助款項恕不退還。</li>
+      <li data-lang="en">The quiz link appears right after payment and is also sent to the email you used at checkout.</li>
+      <li data-lang="en">As the quiz is digital content provided immediately, the 7-day cooling-off period does not apply and contributions are non-refundable.</li>
+      <li data-lang="zh">每月定額贊助可以隨時透過扣款通知信中的連結取消。取消後下期起停止扣款；已扣款的當期不退費，當期回饋照常提供。</li>
+      <li data-lang="en">Cancel monthly support anytime via the link in your receipt email. Billing stops from the next cycle; the current month is not refunded and its rewards still apply.</li>
+      <li data-lang="zh">如果發生重複扣款或金額輸入錯誤，請來信告訴我們，確認後會協助處理。</li>
+      <li data-lang="en">If you were charged twice or entered the wrong amount, email us and we'll help sort it out.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>
+      <span data-lang="zh">回饋調整</span>
+      <span data-lang="en">Changes to rewards</span>
+    </h2>
+    <ul>
+      <li data-lang="zh">如果回饋內容需要調整，我們會至少提前 30 天在本頁公告，並以 Email 通知每月定額贊助者。調整前已扣款的當期，仍依原內容提供。</li>
+      <li data-lang="en">If rewards change, we'll post it here and email monthly supporters at least 30 days in advance. Months already charged keep the original rewards.</li>
+      <li data-lang="zh">如果 Human Space 停止營運，我們會提前通知並停止後續扣款。</li>
+      <li data-lang="en">If Human Space ever closes, we'll let you know in advance and stop all future billing.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span>
+      <span data-lang="zh">個人資料</span>
+      <span data-lang="en">Your information</span>
+    </h2>
+    <ul>
+      <li data-lang="zh">你提供的名稱、Email 與寄送地址，只用於寄送回饋與贊助相關通知，不會提供給第三方。</li>
+      <li data-lang="en">Your name, email and shipping address are used only to deliver rewards and supporter updates, and are never shared with third parties.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">7</span>
+      <span data-lang="zh">稅務</span>
+      <span data-lang="en">Tax</span>
+    </h2>
+    <ul>
+      <li data-lang="zh">Human Space 不是公益團體，贊助款項無法作為捐款抵稅。台灣贊助者將收到電子發票。</li>
+      <li data-lang="en">Human Space is not a registered charity, so contributions are not tax-deductible.</li>
+    </ul>
+  </section>
+
+  <section class="care">
+    <h2><span class="num">8</span>
+      <span data-lang="zh">心理內容聲明</span>
+      <span data-lang="en">About our psychology content</span>
+    </h2>
+    <ul>
+      <li data-lang="zh">Human Space 的測驗與內容以心理學研究為基礎，僅供自我探索與學習，不能取代心理諮商、醫療診斷或治療。</li>
+      <li data-lang="en">Our quizzes and content are grounded in psychology research and made for self-exploration and learning. They are not a substitute for counselling, diagnosis or treatment.</li>
+    </ul>
+    <div class="note">
+      <span data-lang="zh">如果你正處於困難時刻，請撥打 <strong>1925 安心專線</strong>（24 小時），或聯繫所在地的專業協助。</span>
+      <span data-lang="en">If you're going through a hard time, please reach out to a local crisis line or professional. In Taiwan, call <strong>1925</strong> (24 hours).</span>
+    </div>
+  </section>
+
+  <div class="cta">
+    <p>
+      <span data-lang="zh">看完了嗎？選擇適合你的方式支持我們：</span>
+      <span data-lang="en">All set? Choose the way that works for you:</span>
+    </p>
+    <div class="btns">
+      <a class="btn primary" href="https://portaly.cc/human_space/support" target="_blank" rel="noopener">
+        <span data-lang="zh">台灣讀者｜前往贊助<small>信用卡・電子發票（Portaly）</small></span>
+        <span data-lang="en">Supporters in Taiwan<small>Credit card · e-invoice (Portaly)</small></span>
+      </a>
+      <a class="btn secondary" href="https://ko-fi.com/YOUR_KOFI_ID" target="_blank" rel="noopener">
+        <span data-lang="zh">海外讀者 Overseas<small>PayPal（Ko-fi）</small></span>
+        <span data-lang="en">Supporters outside Taiwan<small>PayPal (Ko-fi)</small></span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p class="brand">Human Space</p>
+    <p>
+      <span data-lang="zh">有任何問題，歡迎來信：</span>
+      <span data-lang="en">Questions? Email us: </span>
+      <a href="mailto:YOUR_EMAIL">YOUR_EMAIL</a>
+    </p>
+    <p>
+      <span data-lang="zh">最後更新：2026 年 12 月 1 日</span>
+      <span data-lang="en">Last updated: 1 December 2026</span>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  function setLang(l){
+    document.documentElement.lang = (l === 'en') ? 'en' : 'zh-Hant';
+    document.getElementById('btn-zh').classList.toggle('on', l !== 'en');
+    document.getElementById('btn-en').classList.toggle('on', l === 'en');
+    document.title = (l === 'en') ? 'Supporter Notes | Human Space' : '贊助說明｜Human Space';
+    try{ localStorage.setItem('hs-lang', l); }catch(e){}
+  }
+  (function(){
+    var l = null;
+    try{ l = localStorage.getItem('hs-lang'); }catch(e){}
+    var q = new URLSearchParams(location.search).get('lang');
+    if(q) l = q;
+    if(l === 'en') setLang('en');
+  })();
+</script>
+</body>
+</html>
