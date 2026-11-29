@@ -123,6 +123,13 @@
     padding:13px 26px; border-radius:999px;
   }
 
+/* ---------- Support buttons ---------- */
+.support-btns{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+.support-btns .coffee-btn{ justify-content:center; min-width:220px; }
+.coffee-btn.ghost{ background:transparent; color:var(--ink); border:1.5px solid var(--ink); padding:11.5px 24.5px; }
+.support-note{ font-size:11.5px; color:var(--ink-faint); margin:14px 0 0; line-height:1.6; }
+.support-note a{ color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; }
+
 /* ---------- Footer ---------- */
 footer{
   position:relative;
@@ -412,6 +419,7 @@ section.has-peek{ margin-top:66px; }
   .boxes > section, .boxes > section.has-peek{ margin-top:0; }
   .boxes .box-card{ height:100%; display:flex; flex-direction:column; align-items:center; padding:30px 26px; }
   .boxes .box-card > a{ margin-top:auto; }
+  .boxes .box-card > .support-btns{ margin-top:auto; }
   .boxes .box-card form{ width:100%; margin-top:auto; }
 }
 
@@ -598,7 +606,9 @@ section.has-peek{ margin-top:66px; }
         <div class="zh-sub zh-only">支持我們・小額贊助</div>
         <p class="desc zh-only">你的小額贊助，是我們持續創作的養分，陪我們在推廣心理健康的路上，打造更多元的對話空間。</p>
         <p class="desc en-only">Your small contribution is what keeps us creating, helping us build more diverse conversations around mental health.</p>
-        <a class="coffee-btn" href="https://portaly.cc/human_space/support" target="_blank"> Help Us Grow →</a>
+        <a class="coffee-btn" href="support-notes.html">
+          <span class="zh-only">支持我們 →</span><span class="en-only">Support Us →</span>
+        </a>
       </div>
     </section>
 
@@ -693,6 +703,7 @@ section.has-peek{ margin-top:66px; }
       <div class="footer-links">
         <a href="privacy.html"><span class="zh-only">隱私權政策</span><span class="en-only">Privacy Policy</span></a>
         <a href="terms.html"><span class="zh-only">使用條款</span><span class="en-only">Terms of Use</span></a>
+        <a href="support-notes.html"><span class="zh-only">贊助說明</span><span class="en-only">Supporter Notes</span></a>
       </div>
 
     </div>

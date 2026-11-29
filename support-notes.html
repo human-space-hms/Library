@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>贊助說明｜Human Space</title>
+<title>支持 Human Space｜贊助說明</title>
 <meta name="description" content="Human Space 贊助說明：回饋內容、實體卡片寄送、退款與取消、心理內容聲明。">
 <meta property="og:title" content="贊助說明｜Human Space">
 <meta property="og:description" content="支持 Human Space 前，請先了解回饋內容與注意事項。">
@@ -12,11 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#F6F0E8;
-    --paper:#FFFDF9;
+    --cream:#FBF6EA;
+    --paper:#FFFDF8;
     --sand:#E7D9C9;
-    --ink:#494221;
-    --ink-soft:#6E6648;
+    --ink:#3A342A;
+    --ink-soft:rgba(58,52,42,0.62);
     --blue:#3B78A0;
     --sky:#9EB9D0;
     --green:#A7BF7C;
@@ -101,6 +101,11 @@
 
   /* CTA */
   .cta{text-align:center;margin:36px 0 12px}
+  .cta.cta-top{margin:4px 0 40px}
+  .detail-head{
+    text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;margin-bottom:16px;
+  }
   .cta p{font-size:15px;color:var(--ink-soft);margin-bottom:14px}
   .btns{display:flex;flex-direction:column;gap:12px;max-width:380px;margin:0 auto}
   .btn{
@@ -150,8 +155,8 @@
       <span data-lang="en">Supporter Notes</span>
     </h1>
     <p class="lead">
-      <span data-lang="zh">謝謝你願意成為這個空間的一塊拼圖。贊助前，請花一分鐘了解以下內容。</span>
-      <span data-lang="en">Thank you for wanting to be a piece of this space. Please take a minute to read the notes below before you support.</span>
+      <span data-lang="zh">謝謝你願意成為這個空間的一塊拼圖。贊助前，請先看看下面的重點。</span>
+      <span data-lang="en">Thank you for wanting to be a piece of this space. Here's what to know before you support.</span>
     </p>
   </header>
 
@@ -172,6 +177,28 @@
       <li data-lang="zh">我們的內容僅供自我探索，不能取代心理諮商或醫療。</li>
       <li data-lang="en">Our content is for self-exploration, not a substitute for therapy or medical care.</li>
     </ul>
+  </div>
+
+  <div class="cta cta-top">
+    <p>
+      <span data-lang="zh">選擇適合你的方式支持我們：</span>
+      <span data-lang="en">Choose the way that works for you:</span>
+    </p>
+    <div class="btns">
+      <a class="btn primary" href="https://portaly.cc/human_space/support" target="_blank" rel="noopener">
+        <span data-lang="zh">台灣讀者｜前往贊助<small>信用卡・電子發票（Portaly）</small></span>
+        <span data-lang="en">Supporters in Taiwan<small>Credit card · e-invoice (Portaly)</small></span>
+      </a>
+      <a class="btn secondary" href="https://ko-fi.com/humanspace" target="_blank" rel="noopener">
+        <span data-lang="zh">海外讀者 Overseas<small>PayPal（Ko-fi）</small></span>
+        <span data-lang="en">Supporters outside Taiwan<small>PayPal (Ko-fi)</small></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="detail-head">
+    <span data-lang="zh">詳細說明</span>
+    <span data-lang="en">The details</span>
   </div>
 
   <section>
@@ -290,7 +317,7 @@
         <span data-lang="zh">台灣讀者｜前往贊助<small>信用卡・電子發票（Portaly）</small></span>
         <span data-lang="en">Supporters in Taiwan<small>Credit card · e-invoice (Portaly)</small></span>
       </a>
-      <a class="btn secondary" href="https://ko-fi.com/YOUR_KOFI_ID" target="_blank" rel="noopener">
+      <a class="btn secondary" href="https://ko-fi.com/humanspace" target="_blank" rel="noopener">
         <span data-lang="zh">海外讀者 Overseas<small>PayPal（Ko-fi）</small></span>
         <span data-lang="en">Supporters outside Taiwan<small>PayPal (Ko-fi)</small></span>
       </a>
@@ -317,7 +344,7 @@
     document.documentElement.lang = (l === 'en') ? 'en' : 'zh-Hant';
     document.getElementById('btn-zh').classList.toggle('on', l !== 'en');
     document.getElementById('btn-en').classList.toggle('on', l === 'en');
-    document.title = (l === 'en') ? 'Supporter Notes | Human Space' : '贊助說明｜Human Space';
+    document.title = (l === 'en') ? 'Support Human Space | Supporter Notes' : '支持 Human Space｜贊助說明';
     try{ localStorage.setItem('hs-lang', l); }catch(e){}
   }
   (function(){
