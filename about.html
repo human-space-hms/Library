@@ -196,8 +196,10 @@ p {
 [data-lang="en"] p {
   font-size: 14.5px;
   line-height: 1.9;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  hyphens: manual;          /* 英文不斷字、不加連字號，放不下就整個字換行 */
+  -webkit-hyphens: manual;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 /* ===== 段落左右切齊 (Justify) ===== */
@@ -317,6 +319,12 @@ section.content-section [data-lang] > p {
   font-size: 15px;
   line-height: 1.9;
   text-wrap: balance;
+}
+
+/* 英文左右切齊：只拉開字與字之間，不拉開字母 */
+[data-lang="en"] .story-text p,
+section.content-section [data-lang="en"] > p {
+  text-justify: inter-word;
 }
 
 /* 小卡片短句不斷字、不加連字號 */
@@ -604,11 +612,11 @@ footer::after{
 
       <div class="story-text">
         <p>
-          We believe that the questions we encounter in everyday life deserve to be understood. From navigating emotions and relationships to making sense of ourselves and the world around us, we often have questions but don’t always know where to begin.
+          We believe that the questions we encounter in everyday life deserve to be understood. From navigating emotions and relationships to making sense of ourselves and the world around us, we often have questions but don't always know where to begin.
         </p>
 
         <p>
-          That’s why we created Human Space.
+          That's why we created Human Space.
         </p>
 
         <p>
