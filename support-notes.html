@@ -36,7 +36,7 @@
   .wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
 
   /* top bar */
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
   .back{font-size:14px;text-decoration:none;color:var(--ink-soft)}
   .back:hover{color:var(--ink)}
   .lang{display:flex;border:1px solid var(--sand);border-radius:999px;overflow:hidden;background:var(--paper)}
@@ -46,28 +46,33 @@
   }
   .lang button.on{background:var(--ink);color:var(--paper)}
 
+  /* banners */
+  .banner{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 20px;
+    box-shadow:0 14px 30px -18px rgba(58,52,42,.35)}
+  .banner-end{margin:40px 0 0}
+
   /* header */
-  header{text-align:center;margin-bottom:36px}
+  header{text-align:center;margin-bottom:22px}
   .kicker{
     font-family:"Playfair Display",serif;font-style:italic;
     font-size:18px;color:var(--blue);margin-bottom:6px;
   }
   h1{
     font-family:"Noto Serif TC",serif;font-weight:600;
-    font-size:30px;line-height:1.4;letter-spacing:.02em;
+    font-size:24px;line-height:1.4;letter-spacing:.02em;
   }
   html[lang="en"] h1{font-family:"Playfair Display",serif;font-weight:500}
-  .lead{margin-top:12px;color:var(--ink-soft);font-size:15px}
+  .lead{margin-top:6px;color:var(--ink-soft);font-size:14px;line-height:1.7}
 
   /* summary card */
   .summary{
     background:var(--paper);border:1px solid var(--sand);border-radius:16px;
-    padding:20px 22px;margin-bottom:28px;
+    padding:18px 20px;margin-bottom:22px;
   }
   .summary h2{font-size:16px;margin-bottom:10px;font-family:"Noto Serif TC",serif}
   html[lang="en"] .summary h2{font-family:"Playfair Display",serif}
   .summary ul{list-style:none}
-  .summary li{padding-left:22px;position:relative;margin:6px 0;font-size:15px}
+  .summary li{padding-left:22px;position:relative;margin:4px 0;font-size:14.5px;line-height:1.7}
   .summary li::before{
     content:"";position:absolute;left:4px;top:.75em;width:7px;height:7px;border-radius:50%;
     background:var(--rose);
@@ -106,7 +111,7 @@
     text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
     color:var(--ink-soft);font-weight:600;margin-bottom:16px;
   }
-  .cta p{font-size:15px;color:var(--ink-soft);margin-bottom:14px}
+  .cta p{font-size:14px;color:var(--ink-soft);margin-bottom:12px}
   .btns{display:flex;flex-direction:column;gap:12px;max-width:380px;margin:0 auto}
   .btn{
     display:block;text-decoration:none;border-radius:999px;padding:14px 20px;
@@ -148,8 +153,10 @@
     </div>
   </div>
 
+  <img class="banner" src="support-top.jpg" width="1200" height="600"
+       alt="We're missing your piece! 跟我們一起完成 Human Space 世界吧！">
+
   <header>
-    <div class="kicker">Support Human Space</div>
     <h1>
       <span data-lang="zh">贊助說明</span>
       <span data-lang="en">Supporter Notes</span>
@@ -323,6 +330,9 @@
       </a>
     </div>
   </div>
+
+  <img class="banner banner-end" src="support-thanks.jpg" width="1200" height="600" loading="lazy"
+       alt="Thank you for being part of our world. 謝謝你，成為這個世界的一部分。">
 
   <footer>
     <p class="brand">Human Space</p>
