@@ -367,5 +367,18 @@
     if(l === 'en') setLang('en');
   })();
 </script>
+<script>
+  /* 贊助按鈕點擊事件（GA4）：只記平台與位置，不記個人資料 */
+  document.querySelectorAll('.btns a').forEach(function(a, i){
+    a.addEventListener('click', function(){
+      var platform = a.href.indexOf('portaly') !== -1 ? 'portaly' : 'kofi';
+      var place = a.closest('.cta-top') ? 'top' : 'bottom';
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'support_click', { platform: platform, position: place });
+      }
+    });
+  });
+</script>
+<script src="analytics.js" defer></script>
 </body>
 </html>

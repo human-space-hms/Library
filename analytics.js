@@ -5,7 +5,7 @@
   /* ===== 只改這四行 ===== */
   var GA_ID = 'G-MJ31QW2HV1';                 // 換成你的 GA4 評估 ID
   var PRIVACY_URL = '/Library/privacy.html';  // 隱私權政策網址；頁面還沒做好就先改成 ''
-  var REQUIRE_CONSENT = true;                 // true：同意後才載入 GA；false：直接載入且不顯示橫幅
+  var REQUIRE_CONSENT = false;                // true：同意後才載入 GA；false：不跳橫幅、直接統計（之前按過拒絕的人仍不追蹤）
   var KEY = 'hs-consent';
   /* ====================== */
 
@@ -94,8 +94,16 @@
   }
 
   function init() {
-    if (!REQUIRE_CONSENT) { loadGA(); return; }
     var v = get();
+    /* 不跳橫幅：預設直接統計；之前按過「拒絕」的人不追蹤；頁面上的「Cookie 設定」連結仍可叫出橫幅改選 */
+    if (!REQUIRE_CONSENT) {
+      if (v === 'denied') stopGA(); else loadGA();
+      ['hs-cookie-settings', 'hs-cookie-settings-en'].forEach(function (id) {
+        var s = document.getElementById(id);
+        if (s) s.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
+      });
+      return;
+    }
     /* 測驗頁（window.HS_NO_BANNER = true）：不跳橫幅；在 Library 拒絕過就不追蹤，其餘直接統計 */
     if (window.HS_NO_BANNER) { if (v === 'denied') stopGA(); else loadGA(); return; }
     if (v === 'granted' || v === 'denied') apply(v); else showBanner();
