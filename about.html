@@ -431,6 +431,9 @@ footer::after{
   letter-spacing:0.01em;
 }
 
+/* Footer buttons row：追蹤 IG＋聯絡我們 */
+.footer-actions{ display:flex; flex-wrap:wrap; gap:12px; }
+
 /* Instagram Button */
 .instagram-btn{
   display:inline-flex;
@@ -897,6 +900,7 @@ footer::after{
       A third space for life. A mental wellness library for grown-ups.
     </div>
 
+    <div class="footer-actions">
     <!-- Instagram Button -->
     <a class="instagram-btn"
        href="https://www.instagram.com/humanspace____?psln=OTlqa2d1MHBiMnk="
@@ -920,6 +924,27 @@ footer::after{
       <span data-lang="en">Follow on Instagram</span>
 
     </a>
+    <!-- Contact Button -->
+    <a class="instagram-btn contact-btn"
+       href="mailto:info@itshumanspace.com"
+       aria-label="聯絡我們 Contact us：info@itshumanspace.com">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 7l9 6 9-6"/>
+      </svg>
+
+      <span class="visible" data-lang="zh">聯絡我們</span>
+      <span data-lang="en">Contact us</span>
+
+    </a>
+    </div>
 
   </div>
 

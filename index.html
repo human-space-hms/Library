@@ -37,6 +37,7 @@
       "logo": "https://itshumanspace.com/Library/logo.png",
       "description": "Human Space 是以「大人的童書」為核心理念的自我探索空間。我們用互動測驗、動畫和文章，陪你在多元的關係中理解自己。",
       "slogan": "A space to understand ourselves.",
+      "email": "info@itshumanspace.com",
       "sameAs": [
         "https://www.instagram.com/humanspace____",
         "https://www.threads.com/@humanspace____"
@@ -120,7 +121,7 @@
           "name": "想和 Human Space 合作，要怎麼聯絡？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "請填寫首頁 Collaborations 的合作表單，告訴我們你的想法，我們會再和你聯絡。"
+            "text": "請填寫首頁 Collaborations 的合作表單，告訴我們你的想法，或寫信到 info@itshumanspace.com，我們會再和你聯絡。"
           }
         },
         {
@@ -310,6 +311,9 @@ footer::after{
   color:#fff;
   text-shadow:0 2px 6px rgba(0,0,0,0.3);
 }
+
+/* Footer buttons row：追蹤 IG＋聯絡我們 */
+.footer-actions{ display:flex; flex-wrap:wrap; gap:12px; }
 
 /* Instagram Button */
 .instagram-btn{
@@ -817,8 +821,8 @@ section.has-peek{ margin-top:66px; }
         <details class="faq-item en-only"><summary>Can the quiz results be used as a diagnosis?</summary><p>No. Our quizzes are for self-exploration only. They are not official psychological scales or clinical assessments, and our content is not a substitute for therapy or medical care.</p></details>
         <details class="faq-item zh-only"><summary>我可以投稿自己的故事嗎？</summary><p>可以。在「故事收集所」填寫表單就能投稿。若你同意，我們會在編輯後作為圖文分享。</p></details>
         <details class="faq-item en-only"><summary>Can I share my own story?</summary><p>Yes. Send it through the Share Your Story form. With your permission, we’ll edit it and share it as a visual post.</p></details>
-        <details class="faq-item zh-only"><summary>想和 Human Space 合作，要怎麼聯絡？</summary><p>請填寫首頁 Collaborations 的合作表單，告訴我們你的想法，我們會再和你聯絡。</p></details>
-        <details class="faq-item en-only"><summary>How can I collaborate with Human Space?</summary><p>Fill out the form in the Collaborations section on this page and tell us your idea. We’ll get back to you.</p></details>
+        <details class="faq-item zh-only"><summary>想和 Human Space 合作，要怎麼聯絡？</summary><p>請填寫首頁 Collaborations 的合作表單，告訴我們你的想法，或寫信到 info@itshumanspace.com，我們會再和你聯絡。</p></details>
+        <details class="faq-item en-only"><summary>How can I collaborate with Human Space?</summary><p>Fill out the form in the Collaborations section on this page and tell us your idea, or email info@itshumanspace.com. We’ll get back to you.</p></details>
         <details class="faq-item zh-only"><summary>怎麼支持 Human Space？</summary><p>可以小額贊助。台灣讀者可用 Portaly（信用卡、電子發票），海外讀者可用 Ko-fi（PayPal），有單筆和每月定額兩種。付款後 7 天內可來信申請全額退款。</p></details>
         <details class="faq-item en-only"><summary>How can I support Human Space?</summary><p>You can make a small contribution: Portaly for supporters in Taiwan and Ko-fi (PayPal) for supporters overseas, one-time or monthly. Every payment can be fully refunded within 7 days.</p></details>
         <details class="faq-item zh-only"><summary>怎麼收到 Human Space 的最新消息？</summary><p>在首頁留下 Email 加入 Human Space Club，或追蹤我們的 Instagram。</p></details>
@@ -847,6 +851,7 @@ section.has-peek{ margin-top:66px; }
       A third space for life. A mental wellness library for grown-ups.
     </div>
 
+    <div class="footer-actions">
     <!-- Instagram Button -->
     <a class="instagram-btn"
        href="https://www.instagram.com/humanspace____"
@@ -870,6 +875,27 @@ section.has-peek{ margin-top:66px; }
       <span class="en-only">Follow on Instagram</span>
 
     </a>
+    <!-- Contact Button -->
+    <a class="instagram-btn contact-btn"
+       href="mailto:info@itshumanspace.com"
+       aria-label="聯絡我們 Contact us：info@itshumanspace.com">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 7l9 6 9-6"/>
+      </svg>
+
+      <span class="zh-only">聯絡我們</span>
+      <span class="en-only">Contact us</span>
+
+    </a>
+    </div>
 
   </div>
 
