@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我們的故事 Our Story | HUMAN SPACE</title>
+<meta name="description" content="兩個從十五歲就認識的朋友，開始向內探索，打造了 Human Space。">
+<link rel="canonical" href="https://itshumanspace.com/Library/story.html">
+<meta name="theme-color" content="#FBF6EA">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- 分享預覽 (IG / LINE / Threads / Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Human Space">
+<meta property="og:title" content="我們的故事 | Human Space">
+<meta property="og:description" content="兩個從十五歲就認識的朋友，開始向內探索，打造了 Human Space。">
+<meta property="og:url" content="https://itshumanspace.com/Library/story.html">
+<meta property="og:image" content="https://itshumanspace.com/Library/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="我們的故事 | Human Space">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我們的故事 | Human Space">
+<meta name="twitter:description" content="兩個從十五歲就認識的朋友，開始向內探索，打造了 Human Space。">
+<meta name="twitter:image" content="https://itshumanspace.com/Library/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens (same as Library index.html) ===== */
+:root {
+  --cream: #FBF6EA;
+  --paper-deep: #F3EAD4;
+  --card: #FFFDF8;
+  --ink: #3A342A;
+  --ink-soft: rgba(58,52,42,0.62);
+  --ink-faint: rgba(58,52,42,0.4);
+  --line: rgba(58,52,42,0.15);
+  --shadow: 0 20px 44px -20px rgba(58,52,42,0.28);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* Body font = Noto Sans TC for BOTH languages, same as Library */
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Noto Sans TC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.8;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.container {
+  width: min(480px, 88%);
+  margin: 0 auto;
+}
+
+/* ===== Hero image (修正手機與電腦版的裁切與顯示範圍) ===== */
+.hero {
+  position: relative;
+  width:100%;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1; /* 手機版呈現正方形，對應圖四中間人物範圍 */
+  overflow: hidden;
+}
+
+.hero-media img.house {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%; /* 讓手機版正方形置中對準人物 */
+  display: block;
+}
+
+@media (min-width: 700px) {
+  .hero-media { 
+    aspect-ratio: 16/9; /* 電腦版改為寬螢幕比例，對應圖二紅框範圍 */
+  }
+  .hero-media img.house {
+    object-position: 50% 40%; /* 調整電腦版圖片上下對齊位置 */
+  }
+}
+
+/* Language toggle: single pill, same as Library */
+.lang-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(58,52,42,0.2);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+
+/* Logo on the image, same as Library masthead */
+.masthead {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+}
+
+.masthead img {
+  height: 17px;
+  width: auto;
+  filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+}
+
+/* ===== Page title under the image ===== */
+.hero-text {
+  text-align: center;
+  padding: 26px 0 40px;
+}
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(26px, 6vw, 34px);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+/* Chinese subtitle: normal Noto Sans TC (no faux italic) */
+.hero-text p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* English subtitle: Playfair italic, same as Library tagline */
+.hero-text [data-lang="en"] p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 17px;
+}
+
+/* ===== Sections ===== */
+section.content-section {
+  padding: 50px 0;
+  border-top: 1px dashed var(--line);
+}
+
+/* Section label: same as Library "EXPLORE THE LIBRARY" */
+.section-label {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+h2 {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 8px 0 22px;
+}
+
+[data-lang="en"] h2 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+p {
+  font-size: 15px;
+  line-height: 2;
+  overflow-wrap: break-word;
+}
+
+[data-lang="en"] p {
+  font-size: 14.5px;
+  line-height: 1.9;
+  hyphens: manual;          /* 英文不斷字、不加連字號，放不下就整個字換行 */
+  -webkit-hyphens: manual;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* ===== 段落左右切齊 (Justify) ===== */
+.story-text p,
+section.content-section [data-lang] > p {
+  text-align: justify;
+  text-justify: inter-character; /* 中文逐字平均分配 */
+}
+
+.story-text { max-width: 700px; }
+
+.quote {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 4vw, 24px);
+  line-height: 1.7;
+  margin: 20px 0 28px;
+}
+
+[data-lang="en"] .quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ===== Cards (Library card style) ===== */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.philosophy-item,
+.explore-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 20px -14px rgba(58,52,42,0.3);
+}
+
+.philosophy-item {
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.philosophy-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.philosophy-item p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.explore-item { padding: 22px 20px; }
+
+.explore-item h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+[data-lang="en"] .explore-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.explore-item p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ===== Support ===== */
+.support {
+  text-align: center;
+  padding: 44px 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.support h2 { margin-bottom: 10px; }
+
+.support p {
+  color: var(--ink-soft);
+  max-width: 520px;
+  margin: 0 auto 16px;
+  font-size: 14px;
+}
+
+/* 卡片內段落切齊，最後一行置中，和標題、按鈕對齊 */
+.support [data-lang] > p { text-align-last: center; }
+
+/* 收尾句 */
+.support .closing {
+  max-width: 520px;
+  margin: 24px auto 28px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.9;
+  text-wrap: balance;
+}
+
+/* 英文左右切齊：只拉開字與字之間，不拉開字母 */
+[data-lang="en"] .story-text p,
+section.content-section [data-lang="en"] > p {
+  text-justify: inter-word;
+}
+
+/* 小卡片短句不斷字、不加連字號 */
+.philosophy-item p,
+.explore-item p {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+.main-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 26px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity .2s;
+}
+
+.main-button:hover { opacity: .75; }
+
+/* ===== Back to Library ===== */
+.back {
+  text-align: center;
+  padding: 45px 0 10px;
+}
+
+.back a {
+  display: inline-block;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  font-size: 14px;
+}
+
+/* ===== Footer (same as Library) ===== */
+footer{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin-top:40px;
+  min-height:400px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  color:#fff;
+  background:var(--paper-deep) url('footer-img.jpg') center / cover no-repeat;
+}
+
+/* 下方：只加一層很輕的暖棕漸層，讓白字好讀（圖片本身維持原色） */
+footer::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(180deg,
+    rgba(58,52,42,0) 25%,
+    rgba(58,52,42,0.24) 58%,
+    rgba(58,52,42,0.58) 100%);
+  z-index:0; pointer-events:none;
+}
+
+.footer-main,
+{ position:relative; z-index:1; }
+
+.footer-main{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding:120px 30px 34px;
+}
+
+/* Logo（和 hero 上方的 logo 同樣處理） */
+.footer-logo{
+  display:inline-block;
+  margin-bottom:20px;
+}
+
+.footer-logo img{
+  height:34px;
+  width:auto;
+  display:block;
+  filter:brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+}
+
+/* Brand Description */
+.footer-description{
+  font-family:'Noto Serif TC',serif;
+  font-size:19px;
+  font-weight:600;
+  line-height:1.8;
+  letter-spacing:0.04em;
+  margin-bottom:26px;
+  color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* English version: same italic serif as the hero subtitle */
+.footer-description[data-lang="en"]{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:20px;
+  letter-spacing:0.01em;
+}
+
+/* Footer buttons row：追蹤 IG＋聯絡我們 */
+.footer-actions{ display:flex; flex-wrap:wrap; gap:12px; }
+
+/* Instagram Button */
+.instagram-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 21px;
+  border:1px solid rgba(255,255,255,0.75);
+  border-radius:999px;
+  color:#fff;
+  background:rgba(255,255,255,0.14);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:0.03em;
+  transition:all 0.3s ease;
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+}
+
+.instagram-btn:hover{
+  background:rgba(255,255,255,0.28);
+  border-color:#fff;
+}
+
+.instagram-btn svg{
+  width:19px;
+  height:19px;
+  flex-shrink:0;
+}
+
+/* Footer Bottom：不再用深色底，只留一條細線 */
+{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 30px 28px;
+  font-size:11px;
+  line-height:1.9;
+  color:rgba(255,255,255,0.88);
+  text-shadow:0 1px 3px rgba(0,0,0,0.45);
+}
+
+-inner{
+  border-top:1px solid rgba(255,255,255,0.35);
+  padding-top:18px;
+}
+
+ .copyright{
+  font-family:'Work Sans',sans-serif;
+  margin-bottom:6px;
+  font-size:11px;
+  letter-spacing:0.02em;
+}
+
+ .disclaimer{
+  font-family:'Noto Sans TC',sans-serif;
+  color:rgba(255,255,255,0.8);
+}
+
+/* Mobile */
+@media(max-width:600px){
+  footer{ min-height:380px; }
+
+  footer::before{ height:110px; }
+
+  .footer-main{
+    padding:100px 24px 30px;
+  }
+
+  .footer-logo img{ height:30px; }
+
+  .footer-description{
+    font-size:16px;
+    line-height:1.8;
+  }
+
+  .footer-description[data-lang="en"]{ font-size:17px; }
+
+  {
+    padding:0 24px 24px;
+    font-size:10px;
+  }
+
+   .copyright{ font-size:10px; }
+}
+
+/* ===== Language display ===== */
+[data-lang] { display: none; }
+[data-lang].visible { display: block; }
+
+@media (max-width: 600px) {
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  section.content-section { padding: 40px 0; }
+}
+
+   .footer-links{ margin-top:10px; display:flex; flex-wrap:wrap; gap:6px 18px; }
+ .footer-links a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+
+</style>
+<style>
+.chapter-art{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:6/5;object-fit:cover;margin:0 auto 22px;border-radius:18px;box-shadow:0 6px 20px rgba(58,52,42,.12)}
+.two-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+</style>
+</head>
+
+<body>
+
+<!-- Hero (same image size & logo placement as Library) -->
+<header class="hero">
+  <div class="hero-media">
+    <img class="house" src="about-us-hero.JPG" alt="Human Space illustrated house">
+  </div>
+  <button class="lang-toggle" id="langToggle" type="button" onclick="toggleLanguage()">EN</button>
+
+<div class="masthead">
+  <a href="/Library/" aria-label="Human Space Library 首頁">
+    <img src="logo.png" alt="Human Space">
+  </a>
+</div>
+  
+</header>
+
+<div class="container">
+
+  <div class="hero-text">
+    <div data-lang="zh" class="visible"><h1>Our Story</h1></div>
+    <div data-lang="en"><h1>Our Story</h1></div>
+  </div>
+
+  <section class="content-section">
+    <div data-lang="zh" class="visible">
+      <img class="chapter-art" src="story-01.jpg" alt="兩個穿睡衣的小孩坐在屋頂上看星空和月亮" loading="lazy">
+      <div class="section-label">01</div>
+      <h2>十五歲認識的兩個人</h2>
+      <div class="story-text"><p>我們在十五歲認識，一起走過青春，也一路看著彼此長大。後來我們各自讀書、工作，走進不同的生活，但每當日子卡住的時候，對方總是那個可以說真話的人。</p></div>
+    </div>
+    <div data-lang="en">
+      <img class="chapter-art" src="story-01.jpg" alt="Two children in pajamas sitting on a rooftop, looking at the stars and the moon" loading="lazy">
+      <div class="section-label">01</div>
+      <h2>Two Friends Since Fifteen</h2>
+      <div class="story-text"><p>We met at fifteen, grew up side by side, and watched each other become who we are. Life took us in different directions, but whenever things got stuck, we were still the one the other could be honest with.</p></div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div data-lang="zh" class="visible">
+      <img class="chapter-art" src="story-02.jpg" alt="兩個小孩牽手走在鄉間小路上，路旁有大沙漏和寫著數字的路標" loading="lazy">
+      <div class="section-label">02</div>
+      <h2>那些年，發生了很多事</h2>
+      <div class="story-text"><p>二十歲到三十歲之間，生活一下子變得很滿。事業有了起落，家庭有了變化，朋友之間也走到不同的路口。</p><p>那些我們原本以為理所當然的價值觀，一個接一個遇到衝擊與轉變。有一段時間，我們甚至說不出自己上一次覺得開心是什麼時候。</p></div>
+    </div>
+    <div data-lang="en">
+      <img class="chapter-art" src="story-02.jpg" alt="Two children walking hand in hand down a country path, past a big hourglass and number signposts" loading="lazy">
+      <div class="section-label">02</div>
+      <h2>A Decade of Change</h2>
+      <div class="story-text"><p>Between twenty and thirty, life filled up fast. Careers rose and stalled, families changed, and friendships reached new crossroads.</p><p>One by one, the values we had taken for granted were shaken. For a while, we couldn’t even remember the last time we had felt truly happy.</p></div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div data-lang="zh" class="visible">
+      <img class="chapter-art" src="story-03.jpg" alt="兩個小孩牽手走過敞開的鐵門，小路一邊通往城鎮，一邊通往小屋" loading="lazy">
+      <div class="section-label">03</div>
+      <h2>於是，我們開始向內看</h2>
+      <div class="story-text"><p>我們開始問自己：為什麼會這樣感受？為什麼總是這樣選擇？我們讀心理學、讀腦神經科學，也把生活裡真的發生、真的好奇的事，拿出來重新看一次。</p><p>Human Space 最先是我們自己的呼吸空間。一邊整理，一邊也慢慢療癒了自己。</p></div>
+    </div>
+    <div data-lang="en">
+      <img class="chapter-art" src="story-03.jpg" alt="Two children walking hand in hand through an open gate, the path leading to a town on one side and a cottage on the other" loading="lazy">
+      <div class="section-label">03</div>
+      <h2>So We Started Looking Inward</h2>
+      <div class="story-text"><p>We began asking ourselves: Why do we feel this way? Why do we keep making the same choices? We turned to psychology and neuroscience, and looked again at the things that had really happened to us and the questions we couldn’t stop wondering about.</p><p>Human Space began as a place for the two of us to breathe. Making it helped us heal, little by little.</p></div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div data-lang="zh" class="visible">
+      <img class="chapter-art" src="story-04.jpg" alt="兩個小孩在院子裡一起蓋一棟藍色小房子" loading="lazy">
+      <div class="section-label">04</div>
+      <h2>為什麼是大人的童書</h2><div class="quote">長大，不代表我們必須失去好奇心。</div>
+      <div class="story-text"><p>我們長大以後，學會了很多事情，卻不一定更了解自己。小時候，我們透過故事認識世界；長大後，我們開始透過經驗認識自己。</p><p>所以我們想把讀童書時的那份好奇心帶回來：用簡單卻不膚淺的語言、角色和故事，陪大人重新認識自己的內心世界。不是因為出了問題才來找答案，而是因為好奇。</p></div>
+    </div>
+    <div data-lang="en">
+      <img class="chapter-art" src="story-04.jpg" alt="Two children building a small blue house together in a garden" loading="lazy">
+      <div class="section-label">04</div>
+      <h2>Why a Storybook for Grown-Ups</h2><div class="quote">Growing up doesn’t mean growing out of curiosity.</div>
+      <div class="story-text"><p>As we grow up, we learn so many things, yet we don’t always understand ourselves better. As children, we came to know the world through stories. As adults, we come to know ourselves through experience.</p><p>So we wanted to bring back the curiosity we had reading a storybook: simple, never simplistic language, characters and stories that help grown-ups explore their inner world. Not because something is wrong, but because we’re curious.</p></div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div data-lang="zh" class="visible">
+      <img class="chapter-art" src="story-05.jpg" alt="兩個小孩牽手走在夕陽下的石牆小路上" loading="lazy">
+      <div class="section-label">05</div>
+      <h2>原來，不只是我們</h2>
+      <div class="story-text"><p>當我們把這些整理成文章、角色和測驗分享出去，收到了很多留言。每一則回應，都讓我們知道這些內容真的陪到了一些人，也成為我們想好好經營下去的理由。</p></div>
+    </div>
+    <div data-lang="en">
+      <img class="chapter-art" src="story-05.jpg" alt="Two children walking hand in hand along a stone wall at sunset" loading="lazy">
+      <div class="section-label">05</div>
+      <h2>It Turns Out We’re Not Alone</h2>
+      <div class="story-text"><p>When we started sharing what we learned as articles, characters and quizzes, messages began to arrive. Each one told us this work was keeping someone company, and gave us a reason to keep going.</p></div>
+    </div>
+  </section>
+
+
+  <section class="content-section">
+    <div class="support">
+      <div data-lang="zh" class="visible">
+        <div class="section-label">A Little Thought</div>
+        <div class="closing">每個人都有一段還在整理的故事。<br>看別人的故事，也分享自己的故事。</div>
+        <div class="two-btns">
+          <a class="main-button" href="share.html">分享我的故事 →</a>
+          <a class="main-button" href="support-notes.html">支持 Human Space →</a>
+        </div>
+      </div>
+      <div data-lang="en">
+        <div class="section-label">A Little Thought</div>
+        <div class="closing">Everyone has a story they’re still making sense of.<br>Read other people’s stories, and share your own.</div>
+        <div class="two-btns">
+          <a class="main-button" href="share.html">Share my story →</a>
+          <a class="main-button" href="support-notes.html?lang=en">Support Human Space →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to Library -->
+  <div class="back">
+
+    <div data-lang="zh" class="visible">
+      <a href="./">← 回到 Library，繼續探索</a>
+    </div>
+
+    <div data-lang="en">
+      <a href="./">← Back to Library &amp; Keep Exploring</a>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+
+  <!-- Footer Main -->
+  <div class="footer-main">
+
+    <!-- Human Space Logo -->
+    <a class="footer-logo"
+       href="/Library/">
+      <img src="logo.png" alt="Human Space">
+    </a>
+
+    <!-- Brand Description -->
+    <div class="footer-description visible" data-lang="zh">
+      生活的第三空間，大人的心理健康圖書館
+    </div>
+    <div class="footer-description" data-lang="en">
+      A third space for life. A mental wellness library for grown-ups.
+    </div>
+
+    <div class="footer-actions">
+    <!-- Instagram Button -->
+    <a class="instagram-btn"
+       href="https://www.instagram.com/humanspace____?psln=OTlqa2d1MHBiMnk="
+       target="_blank"
+       rel="noopener noreferrer">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1"
+                fill="currentColor" stroke="none"/>
+      </svg>
+
+      <span class="visible" data-lang="zh">追蹤 Instagram</span>
+      <span data-lang="en">Follow on Instagram</span>
+
+    </a>
+    <!-- Contact Button -->
+    <a class="instagram-btn contact-btn"
+       href="mailto:info@itshumanspace.com"
+       aria-label="聯絡我們 Contact us：info@itshumanspace.com">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 7l9 6 9-6"/>
+      </svg>
+
+      <span class="visible" data-lang="zh">聯絡我們</span>
+      <span data-lang="en">Contact us</span>
+
+    </a>
+    </div>
+
+  </div>
+
+   <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+
+      <div class="copyright">
+        &copy; 2026 Human Space. All rights reserved.
+      </div>
+
+      <div class="disclaimer visible" data-lang="zh">
+        本站內容與工具僅供一般知識分享及自我探索使用，無法取代個別專業評估與協助
+      </div>
+      <div class="disclaimer" data-lang="en">
+        The content and tools on this site are for general knowledge sharing and self-exploration only. They are not a substitute for individual professional assessment or support.
+      </div>
+
+      <div class="footer-links">
+        <a href="privacy.html"><span class="visible" data-lang="zh">隱私權政策</span><span data-lang="en">Privacy Policy</span></a>
+        <a href="terms.html"><span class="visible" data-lang="zh">使用條款</span><span data-lang="en">Terms of Use</span></a>
+        <a href="support-notes.html"><span class="visible" data-lang="zh">贊助說明</span><span data-lang="en">Supporter Notes</span></a>
+      </div>
+
+    </div>
+  </div>
+
+<style>
+/* 頁尾修復：補回被刪掉的 .footer-bottom 選擇器，並讓連結跟免責聲明同字體 */
+.footer-main,
+.footer-bottom{ position:relative; z-index:1; }
+
+.footer-bottom{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 30px 28px;
+  font-size:11px;
+  line-height:1.9;
+  color:rgba(255,255,255,0.88);
+  text-shadow:0 1px 3px rgba(0,0,0,0.45);
+}
+.footer-bottom-inner{
+  border-top:1px solid rgba(255,255,255,0.35);
+  padding-top:18px;
+}
+.footer-bottom .copyright{
+  font-family:'Work Sans',sans-serif;
+  margin-bottom:6px;
+  font-size:11px;
+  letter-spacing:0.02em;
+}
+.footer-bottom .disclaimer{
+  font-family:'Noto Sans TC',sans-serif;
+  color:rgba(255,255,255,0.8);
+}
+.footer-bottom .footer-links{
+  margin-top:6px;
+  display:flex; flex-wrap:wrap; gap:0 14px;
+  font-family:'Noto Sans TC',sans-serif;
+  color:rgba(255,255,255,0.8);
+}
+.footer-bottom .footer-links a{
+  color:inherit;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+@media(max-width:600px){
+  .footer-bottom{ padding:0 24px 24px; font-size:10px; }
+  .footer-bottom .copyright{ font-size:10px; }
+}
+</style>
+
+</footer>
+
+
+
+
+
+<script>
+var LANG_KEY = 'hs-lang';
+
+/* 語言：網址 ?lang= > 上次選的 > 瀏覽器語言 */
+function detectLang() {
+  var q = null, saved = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (q === 'zh' || q === 'en') return q;
+  try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+  if (saved === 'zh' || saved === 'en') return saved;
+  return (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+}
+
+function setLanguage(lang, remember) {
+
+  document.documentElement.lang =
+    lang === "zh" ? "zh-Hant" : "en";
+
+  document.querySelectorAll("[data-lang]").forEach(el => {
+    el.classList.toggle("visible", el.dataset.lang === lang);
+  });
+
+  document.getElementById("langToggle").textContent =
+    lang === "zh" ? "EN" : "中文";
+
+  if (remember) {
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  }
+}
+
+function toggleLanguage() {
+  var isZh = document.documentElement.lang === "zh-Hant";
+  setLanguage(isZh ? "en" : "zh", true);
+}
+
+/* 中文段落裡的換行不要變成空白 */
+function tidyChineseSpacing() {
+  var cjk = '[\\u2E80-\\u9FFF\\uFF00-\\uFFEF\\u3000-\\u303F]';
+  var re = new RegExp('(' + cjk + ')\\s*\\n\\s*(?=' + cjk + ')', 'g');
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var node;
+  while ((node = walker.nextNode())) {
+    var tag = node.parentNode.nodeName;
+    if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+    node.nodeValue = node.nodeValue.replace(re, '$1');
+  }
+}
+
+tidyChineseSpacing();
+setLanguage(detectLang(), false);
+</script>
+
+<script src="analytics.js" defer></script>
+</body>
+</html>

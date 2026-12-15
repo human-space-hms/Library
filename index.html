@@ -564,9 +564,45 @@ section.has-peek{ margin-top:66px; }
   .faq-item[open] summary::after{ content:'–'; }
   .faq-item p{ font-size:13px; color:var(--ink-soft); line-height:1.7; margin:10px 0 0; }
   @media (min-width:700px){ section#faq{ margin-top:110px; } }
+
+/* Support bar (top announcement) */
+.sb-a{position:relative;z-index:10;background:var(--paper-deep);color:var(--ink);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 40px;font-size:12.5px;line-height:1.5;text-align:center}
+.sb-a .t{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:14px}
+.sb-a a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sb-a .x{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:18px;color:var(--ink-soft);cursor:pointer}
+
+
+/* 首頁第一屏功能卡片：手機版左右滑動 */
+@media (max-width:899px){
+  section#About.has-peek{ margin-top:0; }
+  .hs-car{ display:flex; gap:12px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; padding:90px 20px 6px; margin:0 -20px; scroll-padding:0 20px; }
+  .hs-car::-webkit-scrollbar{ display:none; }
+  .hs-car > .box-card{ flex:0 0 86%; scroll-snap-align:center; display:flex; flex-direction:column; align-items:center; }
+  .hs-car > .box-card > a{ margin-top:auto; }
+  .hs-car .peek{ height:84px; }
+  .hs-car .peek img{ transform:translateY(30px); }
+  .in .hs-car .peek img{ animation:carHop 1.6s .4s cubic-bezier(.3,.7,.4,1) infinite; }
+  .hs-car .box-card:nth-child(2n) .peek img{ animation-delay:.8s; }
+  @keyframes carHop{
+    0%,100%{ transform:translateY(30px) rotate(0); }
+    40%{ transform:translateY(0) rotate(-4deg); }
+    55%{ transform:translateY(2px) rotate(2deg); }
+    75%{ transform:translateY(30px) rotate(0); }
+  }
+  .car-dots{ display:flex; justify-content:center; gap:7px; margin-top:14px; }
+  .car-dots i{ width:6px; height:6px; border-radius:50%; background:var(--line); transition:background .2s, width .2s; }
+  .car-dots i.on{ width:18px; border-radius:3px; background:var(--sand); }
+}
+@media (min-width:900px){ .car-only{ display:none !important; } }
 </style>
 </head>
 <body data-lang="zh">
+<div class="sb-a"><span class="t">Support Human Space</span>
+<span class="zh-only">這裡的測驗與文章都免費，你的小額贊助是我們持續創作的養分。</span><span class="en-only">Everything here is free. Your support keeps us creating.</span>
+<a href="support-notes.html"><span class="zh-only">支持我們 →</span><span class="en-only">Support us →</span></a>
+<button class="x" type="button" aria-label="關閉" onclick="this.parentNode.remove()">×</button></div>
 <script>document.documentElement.className+=' js';</script>
 <script>
   /* 先決定語言再顯示頁面，避免閃一下中文 */
@@ -607,19 +643,62 @@ section.has-peek{ margin-top:66px; }
       <p class="brand-intro en-only">Rooted in psychology, we talk about self-awareness, emotions and relationships, the mind and the brain, and the curious side of everyday life. The Library is a mental wellness library where you can take playful quizzes, read monthly picks of animations and articles, and explore the relationships in your life.</p>
     </div>
 
-<!-- About Us -->
+<!-- About Us（手機版：可往左滑的功能卡片；電腦版只顯示 About Us） -->
     <section id="About" class="reveal has-peek">
-      <div class="box-card">
-        <div class="peek"><img src="ip-connection.png" alt="坐著的藍色大熊"></div>
-        <h2 class="en-title">About Us</h2>
-        <div class="zh-sub zh-only">認識我們</div>
-        <p class="desc zh-only">關於我們的故事與理念</p>
-        <p class="desc en-only">About our story</p>
-        <a class="coffee-btn" href="/Library/about.html" target="_blank">
-          <span class="zh-only">前往查看 →</span><span class="en-only">Get to know us →</span>
-        </a>
+      <div class="hs-car" id="hsCar">
+        <div class="box-card">
+          <div class="peek"><img src="ip-connection.png" alt="坐著的藍色大熊"></div>
+          <h2 class="en-title">About Us</h2>
+          <div class="zh-sub zh-only">認識我們</div>
+          <p class="desc zh-only">關於我們的故事與理念</p>
+          <p class="desc en-only">About our story</p>
+          <a class="coffee-btn" href="/Library/about.html" target="_blank">
+            <span class="zh-only">前往查看 →</span><span class="en-only">Get to know us →</span>
+          </a>
+        </div>
+        <div class="box-card car-only">
+          <div class="peek l"><img src="ip-security.png" alt="抱著藍色寫字板的粉紅小熊"></div>
+          <h2 class="en-title">Support Us</h2>
+          <div class="zh-sub zh-only">支持我們・小額贊助</div>
+          <p class="desc zh-only">你的小額贊助，是我們持續創作的養分。</p>
+          <p class="desc en-only">Your small contribution is what keeps us creating.</p>
+          <a class="coffee-btn" href="support-notes.html">
+            <span class="zh-only">支持我們 →</span><span class="en-only">Support Us →</span>
+          </a>
+        </div>
+        <div class="box-card car-only">
+          <div class="peek"><img src="ip-autonomy.png" alt="戴毛帽、穿紅白條紋褲奔跑的男孩"></div>
+          <h2 class="en-title">Share Your Story</h2>
+          <div class="zh-sub zh-only">故事收集所</div>
+          <p class="desc zh-only">每個人都有自己的故事，將這裡作為你的樹洞。</p>
+          <p class="desc en-only">Everyone has a story. Think of this space as your safe place to let yours out.</p>
+          <a class="action-btn" href="share.html">
+            <span class="zh-only">了解更多 →</span><span class="en-only">Learn more →</span>
+          </a>
+        </div>
+        <div class="box-card car-only">
+          <div class="peek l"><img src="ip-collab.png" alt="紅色長脖子貓"></div>
+          <h2 class="en-title">Collaborations</h2>
+          <div class="zh-sub zh-only">一起創造更多有趣的可能！</div>
+          <div class="zh-sub en-only">Let's create something exciting together!</div>
+          <p class="desc zh-only">歡迎理念相近的品牌、企業、學校與創作者，一起和更多人聊心理健康。</p>
+          <p class="desc en-only">We'd love to meet partners who share our values.</p>
+          <a class="action-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfsqhuI-EEBoZiur-QiGc62lHmI4RBas8W7AMZWlEiuZ13JXQ/viewform?usp=publish-editor" target="_blank">
+            <span class="zh-only">填寫表單 →</span><span class="en-only">Fill out the form →</span>
+          </a>
+        </div>
+        <div class="box-card car-only">
+          <div class="peek"><img src="ip-relief.png" alt="正在哭的橘色毛茸茸角色"></div>
+          <h2 class="en-title">Join Human Space Club</h2>
+          <div class="zh-sub zh-only">留下 Email，收到品牌最新消息！</div>
+          <div class="zh-sub en-only">Leave your email and get the latest news from us!</div>
+          <a class="action-btn" href="#join">
+            <span class="zh-only">留下 Email →</span><span class="en-only">Leave your email →</span>
+          </a>
+        </div>
       </div>
-    </section>    
+      <div class="car-dots car-only" id="carDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </section>
 
     <!-- Explore the Library -->
     <section id="explore">
@@ -737,6 +816,7 @@ section.has-peek{ margin-top:66px; }
             </div>
           </a>
 
+
         </div>
         <div class="scroll-hint zh-only">← 左右滑動查看更多 →</div>
         <div class="scroll-hint en-only">← swipe for more →</div>
@@ -767,8 +847,8 @@ section.has-peek{ margin-top:66px; }
         <div class="zh-sub zh-only">故事收集所</div>
         <p class="desc zh-only">每個人都有自己的故事，將這裡作為你的樹洞。<br>歡迎投稿你的故事，若同意，我們會在編輯後作為圖文分享。</p>
         <p class="desc en-only">Everyone has a story. Think of this space as your safe place to let yours out.<br>Send it our way, and with your permission, we'll edit it and share it as a visual post.</p>
-        <a class="action-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfsRFT0Pt3RV8wK7x-OimvYxcRuN3YsgyCz27gMF-LVRASr0g/viewform?usp=publish-editor" target="_blank">
-          <span class="zh-only">填寫表單 →</span><span class="en-only">Submit →</span>
+        <a class="action-btn" href="share.html">
+          <span class="zh-only">了解更多 →</span><span class="en-only">Learn more →</span>
         </a>
       </div>
     </section>
@@ -791,7 +871,7 @@ section.has-peek{ margin-top:66px; }
     <!-- Join Human Space -->
     <section id="join" class="reveal has-peek">
       <div class="box-card">
-        <div class="peek l"><img src="ip-relief.png" alt="正在哭的橘色毛茸茸角色"></div>
+        <div class="peek"><img src="ip-relief.png" alt="正在哭的橘色毛茸茸角色"></div>
         <h2 class="en-title">Join Human Space Club</h2>
         <div class="zh-sub zh-only">留下 Email，收到品牌最新消息！</div>
         <div class="zh-sub en-only">Leave your email and get the latest news from us!</div>
@@ -805,7 +885,7 @@ section.has-peek{ margin-top:66px; }
 
     <!-- FAQ -->
     <section id="faq" class="reveal">
-      <h2 class="section-label">FAQ・常見問題</h2>
+      <h2 class="section-label">FAQ<span class="zh-only">・常見問題</span></h2>
       <div class="faq-list">
         <details class="faq-item zh-only"><summary>Human Space 是什麼？</summary><p>Human Space 是以「大人的童書」為核心理念的自我探索空間。我們用互動測驗、動畫和文章，陪你在多元的關係中理解自己。這裡是生活的第三空間，也是一座收藏心理健康內容的圖書館。</p></details>
         <details class="faq-item en-only"><summary>What is Human Space?</summary><p>Human Space is a self-discovery space built around the idea of a storybook for grown-ups. Through interactive quizzes, animations and articles, we help you understand yourself across the many relationships in your life.</p></details>
@@ -1000,6 +1080,18 @@ section.has-peek{ margin-top:66px; }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
   els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function(){
+  var car=document.getElementById('hsCar'), dots=document.getElementById('carDots');
+  if(!car||!dots) return;
+  var ds=dots.querySelectorAll('i'), cards=car.children;
+  car.addEventListener('scroll',function(){
+    var mid=car.scrollLeft+car.clientWidth/2, k=0, best=1e9;
+    for(var i=0;i<cards.length;i++){ var c=cards[i], d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(d<best){best=d;k=i;} }
+    for(var j=0;j<ds.length;j++) ds[j].classList.toggle('on',j===k);
+  },{passive:true});
 })();
 </script>
 <script src="analytics.js" defer></script>
