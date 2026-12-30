@@ -663,10 +663,34 @@ footer::after{
 .a-card h2{ font-size:15.5px; line-height:1.6; margin:4px 0 0; font-family:'Noto Sans TC',sans-serif; font-style:normal; }
 [data-lang="en"] .a-card h2{ font-family:'Playfair Display',serif; font-style:italic; font-size:16.5px; }
 .a-empty{ text-align:center; color:var(--ink-soft); font-size:14px; display:none; }
+/* ===== 電腦版（12/30 Amber：文章頁要有電腦版適配）===== */
+@media (min-width: 900px) {
+  .hero-media{ aspect-ratio:auto; height:min(58vh, 560px); }
+  .hero-media img.house{ object-position:50% 50%; }
+  body.art-page .container{ width:min(720px, 88%); }
+  body.art-list .container{ width:min(1080px, 90%); }
+  body.art-page .hero-text{ padding:44px 0 52px; }
+  .hero-text h1.art-title{ font-size:38px; line-height:1.45; }
+  body.art-page h2{ font-size:28px; margin:10px 0 24px; }
+  body.art-page [data-lang="en"] h2{ font-size:29px; }
+  body.art-page p{ font-size:17px; line-height:2.05; }
+  body.art-page [data-lang="en"] p{ font-size:17px; line-height:1.9; }
+  body.art-page section.content-section{ padding:64px 0; }
+  .k-card{ margin:0 -56px; padding:36px 44px; }
+  .k-card table{ font-size:15.5px; }
+  .k-card td{ padding:14px 14px 14px 0; }
+  .refs-list li{ font-size:13.5px; }
+  body.art-list .hero-text{ padding:48px 0 40px; }
+  body.art-list .a-list{ grid-template-columns:repeat(3, 1fr); gap:22px; }
+  body.art-list .a-card h2{ font-size:16.5px; }
+  body.art-list [data-lang="en"] .a-card h2{ font-size:17.5px; }
+  .chips{ margin-bottom:34px; }
+  .chip{ font-size:14px; }
+}
 </style>
 </head>
 
-<body>
+<body class="art-list">
 
 <header class="hero">
   <div class="hero-media">
