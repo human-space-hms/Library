@@ -228,6 +228,7 @@
   .shelf-card .body{ padding:12px 14px 14px; }
   .shelf-card .en{ font-family:'Playfair Display',serif; font-style:italic; font-size:14.5px; font-weight:600; line-height:1.3; }
   .shelf-card .arrow{ margin-top:8px; font-size:11.5px; color:var(--ink-faint); font-weight:600; }
+  .shelf-more{ display:block; width:max-content; margin:14px auto 0; padding:10px 20px; border:1px solid var(--ink); border-radius:999px; font-size:13px; font-weight:600; }
   .scroll-hint{ text-align:center; font-size:10.5px; color:var(--ink-faint); margin-top:2px; }
 
   /* ---------- Join / Support / Share cards ---------- */
@@ -538,6 +539,7 @@ section.has-peek{ margin-top:66px; }
   .shelf-card{ flex:none; }
   .shelf-card .en{ font-size:15.5px; }
   .scroll-hint{ display:none; }
+  .shelf-more{ grid-column:1; margin:16px 0 0; }
 
   /* 支持／投稿／企業合作／加入：2×2 */
   .boxes{ display:grid; grid-template-columns:repeat(2,1fr); gap:84px 26px; margin-top:110px; align-items:stretch; }
@@ -785,41 +787,45 @@ section.has-peek{ margin-top:66px; }
       <!-- Article -->
       <div class="shelf-block reveal-cards">
         <h3 class="shelf-title">Article</h3>
-        <div class="shelf-desc zh-only">每月精選文章，點擊前往 Instagram 閱讀完整內容</div>
-        <div class="shelf-desc en-only">Monthly picks. Tap through to read the full post on Instagram</div>
+        <div class="shelf-desc zh-only">每月精選文章，點擊閱讀完整內容</div>
+        <div class="shelf-desc en-only">Monthly picks. Tap to read the full article</div>
         <div class="shelf-scroll">
 
-          <a class="shelf-card" href="https://www.instagram.com/p/DdtFpqZEm1I/?obrf=MTBvMHdmb3B3ZGFo" target="_blank">
-            <div class="thumb"><img src="AR-1.jpg" alt="美好人生是長什麼樣子呢？ 文章"></div>
-            <div class="body">
-              <div class="en zh-only">美好人生是長什麼樣子呢？</div>
-              <div class="en en-only">What Does a Good Life Look Like?</div>
-              <div class="arrow">→</div>
-            </div>
+          <a class="shelf-card zh-only" href="/Library/articles/good-life-relationships.html">
+            <div class="thumb"><img src="AR-1.jpg" alt="月光下烤肉聚會的插畫" loading="lazy"></div>
+            <div class="body"><div class="en">美好人生，原來長在餐桌旁</div><div class="arrow">→</div></div>
           </a>
 
-          <a class="shelf-card" href="https://www.instagram.com/p/DbrwMqHEolS/?psln=N3RibG9haDZxNWFx" target="_blank">
-            <div class="thumb"><img src="AR-2.jpg" alt="世界心理地圖 文章"></div>
-            <div class="body">
-              <div class="en zh-only">世界心理地圖</div>
-              <div class="en en-only">World Of Minds</div>
-              <div class="arrow">→</div>
-            </div>
+          <a class="shelf-card en-only" href="/Library/articles/en/good-life-relationships.html">
+            <div class="thumb"><img src="AR-1.jpg" alt="A Good Life Grows Around the Dinner Table" loading="lazy"></div>
+            <div class="body"><div class="en">A Good Life Grows Around the Dinner Table</div><div class="arrow">→</div></div>
           </a>
 
-          <a class="shelf-card" href="https://www.instagram.com/p/DbSHHopkumf/?cplk=MWQ2d3c0b3g2c3Y2MQ==" target="_blank">
-            <div class="thumb"><img src="AR-3.jpg" alt="正常是誰決定的？ 文章"></div>
-            <div class="body">
-              <div class="en zh-only">正常是誰決定的？</div>
-              <div class="en en-only">Who Decides What's "Normal"?</div>
-              <div class="arrow">→</div>
-            </div>
+          <a class="shelf-card zh-only" href="/Library/articles/world-psychology-map-everyday-habits.html">
+            <div class="thumb"><img src="AR-2.jpg" alt="古代世界的插畫" loading="lazy"></div>
+            <div class="body"><div class="en">藏在日常裡的心理健康：世界心理地圖</div><div class="arrow">→</div></div>
           </a>
 
+          <a class="shelf-card en-only" href="/Library/articles/en/world-psychology-map-everyday-habits.html">
+            <div class="thumb"><img src="AR-2.jpg" alt="Mental Health in Everyday Life: A World Psychology Map" loading="lazy"></div>
+            <div class="body"><div class="en">Mental Health in Everyday Life: A World Psychology Map</div><div class="arrow">→</div></div>
+          </a>
+
+          <a class="shelf-card zh-only" href="/Library/articles/false-consensus-effect.html">
+            <div class="thumb"><img src="articles/img/false-consensus-effect.jpg" alt="拿放大鏡的小孩插畫" loading="lazy"></div>
+            <div class="body"><div class="en">我的常識，是我走過的路</div><div class="arrow">→</div></div>
+          </a>
+
+          <a class="shelf-card en-only" href="/Library/articles/en/false-consensus-effect.html">
+            <div class="thumb"><img src="articles/img/false-consensus-effect.jpg" alt="My Common Sense Is Just the Road I&#x27;ve Walked" loading="lazy"></div>
+            <div class="body"><div class="en">My Common Sense Is Just the Road I&#x27;ve Walked</div><div class="arrow">→</div></div>
+          </a>
 
         </div>
         <div class="scroll-hint zh-only">← 左右滑動查看更多 →</div>
         <div class="scroll-hint en-only">← swipe for more →</div>
+        <a class="shelf-more zh-only" href="/Library/articles/">看全部文章 →</a>
+        <a class="shelf-more en-only" href="/Library/articles/en/">See all articles →</a>
       </div>
 
     </section>
